@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if login %}Вход{% else %}Редактор галереи{% endif %} · Тихая вода</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+<body>
+<div class="wrap">
+<header><a href="{{ url_for('site') }}">Тихая вода</a>
+{% if not login %}<form method="post" action="{{ url_for('logout') }}">
+<input type="hidden" name="csrf" value="{{ csrf_token() }}"><button type="submit">Выйти</button>
+</form>{% endif %}
+</header>
+<main>
+{% if login %}
+<section class="login">
+<h1>Вход в редактор</h1>
+{% for message in get_flashed_messages() %}<p role="status" class="notice">{{ message }}</p>{% endfor %}
+<form method="post" action="{{ url_for('login') }}" class="fields">
+<input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<label>Пароль<input type="password" name="password" required autocomplete="current-password"></label>
+<button class="primary" type="submit">Войти</button>
+</form>
+</section>
+{% else %}
+<h1>Редактор галереи</h1>
+<p class="intro">Добавляйте работы и меняйте подписи. Изменения сразу видны в <a href="{{ url_for('site') }}#gallery">публичной галерее</a>.</p>
+{% for message in get_flashed_messages() %}<p role="status" class="notice">{{ message }}</p>{% endfor %}
+<section class="upload" aria-labelledby="add-title">
+<h2 id="add-title">Добавить работу</h2>
+<form method="post" action="{{ url_for('add') }}" enctype="multipart/form-data" class="fields">
+<input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<label>Изображение<input type="file" name="image" accept="image/jpeg,image/png,image/webp" required></label>
+<p class="note">JPG, PNG или WebP · до 16 МБ и 25 мегапикселей</p>
+<label>Название<input name="title" maxlength="160" required></label>
+<div class="pair">
+<label>Год<input name="year" type="number" min="1" max="9999" required></label>
+<label>Размер, см<input name="size" maxlength="45" placeholder="30 × 40" required></label>
+</div>
+<label>Техника<input name="technique" value="Акварель на бумаге" maxlength="120" required></label>
+<button class="primary" type="submit">Добавить в галерею</button>
+</form>
+</section>
+<section aria-labelledby="works-title">
+<h2 id="works-title">Работы · {{ works | length }}</h2>
+{% if not works %}<p class="intro">В галерее пока нет работ.</p>{% endif %}
+<div class="cards">
+{% for work in works %}
+<article class="card">
+<div>
+<img src="{{ examples[work.example].url if work.example else url_for('image', work_id=work.id, kind='thumb') }}" alt="" loading="lazy">
+{% if work.example %}<p class="note">Пример</p>{% endif %}
+</div>
+<div class="fields">
+<form method="post" action="{{ url_for('edit', work_id=work.id) }}" class="fields">
+<input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<label>Название<input name="title" value="{{ work.title }}" maxlength="160" required></label>
+<div class="pair">
+<label>Год<input name="year" type="number" min="1" max="9999" value="{{ work.year }}" required></label>
+<label>Размер, см<input name="size" value="{{ work.size }}" maxlength="45" required></label>
+</div>
+<label>Техника<input name="technique" value="{{ work.technique }}" maxlength="120" required></label>
+<button type="submit">Сохранить подпись</button>
+</form>
+<details>
+<summary>Удалить работу</summary>
+<form method="post" action="{{ url_for('delete', work_id=work.id) }}">
+<input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<button type="submit" name="confirm" value="yes">Подтвердить удаление</button>
+</form>
+</details>
+</div>
+</article>
+{% endfor %}
+</div>
+</section>
+{% endif %}
+</main>
+</div>
+</body>
+</html>

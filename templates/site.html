@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Акварель как вид искусства · Тихая вода</title>
+<style>
+:root{--ink:#272923;--muted:#595a50;--paper:#f7f4ed;--line:#d8d0c3;--accent:#894d3d;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+html:has(dialog[open]){overflow:hidden}
+a{color:inherit;text-underline-offset:5px}
+button{font:inherit;color:inherit;cursor:pointer}
+a,button{touch-action:manipulation}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+[hidden]{display:none!important}
+img{display:block;max-width:100%;height:auto}
+.wrap{width:min(1280px,calc(100% - 112px));margin-inline:auto}
+header .wrap{min-height:84px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}
+.brand{font:29px/1 var(--serif);text-decoration:none;letter-spacing:-.7px;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
+nav{display:flex;gap:clamp(16px,3vw,40px);flex-wrap:wrap}
+nav a,.next-link{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+nav a{font-size:14px;white-space:nowrap}
+nav a[aria-current],nav a:hover,.next-link:hover{color:var(--accent);text-decoration:underline}
+h1,h2,h3,p,figure,dl{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.04}
+h1{font-size:clamp(48px,7vw,100px);letter-spacing:-.065em}
+h2{font-size:clamp(30px,4vw,47px);letter-spacing:-.045em}
+.eyebrow{font-size:11px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.lead{font-size:clamp(17px,1.7vw,21px);line-height:1.55;color:var(--muted);max-width:47ch}
+main{min-height:calc(100vh - 163px)}
+.page{padding:clamp(35px,5vw,75px) 0 clamp(56px,8vw,110px)}
+.page-head{display:grid;gap:16px;margin-bottom:clamp(28px,4vw,54px)}
+.article-hero{display:grid;grid-template-columns: .9fr 1.1fr;gap:clamp(26px,5%,76px);align-items:center}
+.article-intro{display:grid;gap:20px}
+.article-hero img,.article-body img{width:100%}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.article-body{display:grid;grid-template-columns:1.55fr .85fr;gap:clamp(28px,7%,86px);align-items:start;max-width:1100px;margin:clamp(42px,8vw,96px) auto 0;border-top:1px solid var(--line);padding-top:34px}
+.article-copy{max-width:64ch;display:grid;gap:15px}
+.article-copy h2:not(:first-child){margin-top:15px}
+.article-copy p{font-size:clamp(16px,1.32vw,18px);line-height:1.74}
+.article-end{max-width:1100px;margin:18px auto 0}
+.next-link{color:var(--accent);width:fit-content;gap:12px;font-weight:600;margin-top:8px;border-bottom:1px solid var(--accent)}
+.gallery-head{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:29px}
+.filter-label{font-size:13px;color:var(--muted);margin-bottom:7px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters a{min-height:44px;padding:8px 14px;display:inline-flex;align-items:center;border:1px solid var(--line);text-decoration:none;font-size:14px}
+.filters a[aria-current]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.result-count{color:var(--muted);font-size:13px;padding-bottom:9px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:38px 20px}
+.card{min-width:0}
+.card button{display:block;border:0;padding:0;background:transparent;text-align:center;width:100%}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;background:#e5ded2;transition:opacity .2s}
+.card button:hover img{opacity:.83}
+.card-title{display:block;font:clamp(23px,2vw,30px)/1.12 var(--serif);margin:12px 0 6px;letter-spacing:-.025em}
+.card-meta{display:block;font-size:13px;color:var(--muted);line-height:1.5}
+.bio{display:grid;grid-template-columns:1.14fr .86fr;gap:clamp(26px,6%,80px);align-items:center;max-width:1110px;margin-bottom:clamp(44px,7vw,84px)}
+.bio-copy{display:grid;gap:14px}
+.bio img{width:100%}
+.exhibition-group + .exhibition-group{margin-top:clamp(36px,6vw,64px)}
+.exhibition-group h2{margin-bottom:16px}
+.exhibitions .award{margin-top:5px;color:var(--ink)}
+.exhibitions{max-width:1110px;border-top:1px solid var(--line);list-style:none;padding:0;margin:0}
+.exhibitions li{border-bottom:1px solid var(--line);display:grid;grid-template-columns:112px 1fr;gap:16px;padding:20px 0}
+.year{color:var(--accent);font:30px/1.1 var(--serif)}
+.exhibitions h3{font-size:clamp(23px,3vw,34px);margin-bottom:6px;letter-spacing:-.025em}
+.exhibitions p,.note{font-size:14px;color:var(--muted)}
+.contacts{max-width:590px}
+.contacts h2{margin-bottom:13px}
+.contacts dl{border-top:1px solid var(--line);margin-top:26px}
+.contacts dl div{display:grid;grid-template-columns: minmax(78px, .58fr) 1.42fr;align-items:baseline;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.contacts dt{color:var(--muted)}
+.contacts dd{margin:0;overflow-wrap:anywhere}
+.contacts dd a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent)}
+.contacts .note{margin-top:18px}
+footer .wrap{border-top:1px solid var(--line);padding:16px 0 28px;display:flex;justify-content:space-between;gap:12px 25px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.viewer{width:100%;height:100%;max-width:none;max-height:none;margin:0;inset:0;padding:16px clamp(14px,4vw,66px);border:0;background:#252621;color:#f7f4ed;overflow:hidden}
+.viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px}
+.viewer-top,.viewer-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.viewer-name{font:23px/1 var(--serif)}
+.viewer button{border:1px solid #827f72;background:transparent;color:inherit;min-width:44px;min-height:44px;padding:5px 12px}
+.viewer button:hover:not(:disabled){background:#45443a}
+.viewer button:disabled{opacity:.48;cursor:default}
+.stage{display:grid;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain}
+.canvas{display:grid;place-items:center;min-width:100%;min-height:100%}
+.canvas img{max-width:none}
+.viewer-summary{min-width:0}
+.viewer-title{font:clamp(17px,2.5vw,31px)/1.12 var(--serif);margin-bottom:4px}
+.viewer-meta{font-size:12px;color:#ded6c9}
+.controls{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.zoom-status{min-width:35px;text-align:center;font-size:12px}
+@media(max-width:1100px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.wrap{width:calc(100% - 68px)}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 22px}}
+@media(max-width:600px){
+ .wrap{width:calc(100% - 36px)}
+ header .wrap{flex-direction:column;align-items:flex-start;gap:0;padding:6px 0}
+ nav{width:100%;justify-content:space-between;gap:0 10px}
+ nav a{font-size:13px}
+ .article-hero,.article-body,.bio{grid-template-columns:1fr}
+ .article-intro{gap:15px}
+ .article-body{padding-top:25px}
+ .article-body figure{max-width:265px}
+ .cards{grid-template-columns:1fr}
+ .gallery-head{gap:12px}
+ .result-count{padding-bottom:0}
+ .exhibitions li{grid-template-columns:50px 1fr;gap:14px}
+ .year{font-size:22px}
+ .viewer-name{font-size:21px}
+ .viewer-bottom{flex-wrap:wrap;justify-content:center;text-align:center}
+ .viewer-summary{flex-basis:100%}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a href="#home" class="brand">Александр Новиков</a>
+<nav aria-label="Основное меню">
+<a href="#home" data-page="home">Главная</a>
+<a href="#gallery" data-page="gallery">Галерея</a>
+<a href="#exhibitions" data-page="exhibitions">Выставки</a>
+<a href="#contact" data-page="contact">Контакты</a>
+</nav>
+</div></header>
+<main id="main" class="wrap">
+<section class="page" id="page-home" aria-labelledby="heading-home">
+<article>
+<div class="article-hero">
+<div class="article-intro"><p class="eyebrow">Демонстрационная статья</p><h1 id="heading-home" tabindex="-1">Акварель как вид искусства</h1><p class="lead">Как вода, пигмент и белая бумага передают свет, воздух и глубину пространства.</p></div>
+<figure><img data-art="river" alt="Хвойный лес у реки в розоватом утреннем тумане"><figcaption>«Утро над рекой» · демонстрационная иллюстрация</figcaption></figure>
+</div>
+<div class="article-body">
+<div class="article-copy">
+<h2>Свет начинается с бумаги</h2>
+<p>Прозрачный акварельный слой пропускает свет к бумаге. Поэтому художник заранее решает, где оставить лист открытым. Так появляются блики на воде, светлые лепестки и просветы между облаками.</p>
+<h2>От мягкого пятна к линии</h2>
+<p>На влажном листе краска растекается и смягчает границы. Этот приём подходит для тумана или дальнего плана. Когда бумага высыхает, поверх мягких пятен можно провести чёткую линию ветки или обозначить край крыши.</p>
+<p>Закончив этюд, полезно отойти от листа. С расстояния проще увидеть, какие детали ведут взгляд к главному и где стоит оставить больше воздуха.</p>
+</div>
+<figure><img data-art="roses" alt="Ветка с нежно-розовыми цветами на светлой бумаге"><figcaption>«Дикие розы» · демонстрационная иллюстрация</figcaption></figure>
+</div>
+</article>
+<div class="article-end"><a class="next-link" href="#gallery">Смотреть галерею <span aria-hidden="true">→</span></a></div>
+</section>
+<section class="page" id="page-gallery" aria-labelledby="heading-gallery" hidden>
+<div class="page-head"><h1 id="heading-gallery" tabindex="-1">Галерея</h1><p class="lead">Акварельные пейзажи, ботанические этюды и городские зарисовки.</p></div>
+<div class="gallery-head">
+<div><p class="filter-label" id="filter-label">Год создания</p><div class="filters" id="filters" role="group" aria-labelledby="filter-label"></div></div>
+<p class="result-count" id="result-count" role="status"></p>
+</div>
+<p id="gallery-empty" hidden>В галерее пока нет работ.</p>
+<div class="cards" id="works"></div>
+</section>
+<section class="page" id="page-exhibitions" aria-labelledby="heading-exhibitions" hidden>
+<div class="page-head"><h1 id="heading-exhibitions" tabindex="-1">Выставки</h1></div>
+<div class="bio">
+<div class="bio-copy"><p class="eyebrow">Пример биографии</p><h2 data-name></h2><p class="lead">Художник-акварелист. Пишет природные пейзажи, цветы и небольшие города. Часто начинает с зарисовки на прогулке и возвращается к ней в мастерской.</p></div>
+<figure><img data-art="studio" alt="Кисти и палитра рядом с акварельным этюдом на столе"><figcaption>Демонстрационное фото мастерской</figcaption></figure>
+</div>
+{% macro exhibition_group(heading_id, heading, entries, awards=false) %}
+<section class="exhibition-group" aria-labelledby="{{ heading_id }}">
+<h2 id="{{ heading_id }}">{{ heading }}</h2>
+<ul class="exhibitions">
+{% for entry in entries | sort(reverse=true, attribute='year') %}
+<li>
+<time class="year" datetime="{{ entry.year }}">{{ entry.year }}</time>
+<div>
+<h3>{{ entry.title }}</h3>
+<p>{{ [entry.period, entry.city, entry.venue] | select | join(' · ') }}</p>
+{% if entry.details %}
+{% if awards %}<p class="award"><strong>{{ entry.details }}</strong></p>
+{% else %}<p>{{ entry.details }}</p>{% endif %}
+{% endif %}
+</div>
+</li>
+{% endfor %}
+</ul>
+</section>
+{% endmacro %}
+{{ exhibition_group('heading-participation', 'Участие в выставках', content.exhibitions) }}
+{% if content.achievements %}
+{{ exhibition_group('heading-achievements', 'Достижения', content.achievements, awards=true) }}
+{% endif %}
+</section>
+<section class="page" id="page-contact" aria-labelledby="heading-contact" hidden>
+<div class="page-head"><h1 id="heading-contact" tabindex="-1">Контакты</h1></div>
+<div class="contacts"><h2 data-name></h2><p>По вопросам о работах и выставках напишите на почту.</p>
+<dl>
+<div><dt>Город</dt><dd id="city"></dd></div>
+<div><dt>Почта</dt><dd><a id="email"></a></dd></div>
+<div id="phone-row" hidden><dt>Телефон</dt><dd><a id="phone"></a></dd></div>
+</dl>
+<p class="note">Демонстрационные контакты</p>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><span>Тихая вода · <span data-name></span></span><span>Демонстрационные данные об авторе</span></div></footer>
+<dialog class="viewer" id="viewer" aria-label="Просмотр акварели">
+<div class="viewer-top"><span class="viewer-name">Тихая вода</span><button id="close" type="button" autofocus>Закрыть <span aria-hidden="true">×</span></button></div>
+<div class="stage" id="stage" aria-label="Изображение работы"><div class="canvas" id="canvas"><img id="large-image" alt=""></div></div>
+<div class="viewer-bottom">
+<div class="viewer-summary" aria-live="polite"><p class="viewer-title" id="large-title"></p><p class="viewer-meta" id="large-meta"></p></div>
+<div class="controls" role="group" aria-label="Управление просмотром">
+<button type="button" id="previous" aria-label="Предыдущая работа">←</button>
+<button type="button" id="next" aria-label="Следующая работа">→</button>
+<button type="button" id="smaller" aria-label="Уменьшить">−</button>
+<span class="zoom-status" id="zoom-status" aria-live="polite"></span>
+<button type="button" id="larger" aria-label="Увеличить">+</button>
+</div>
+</div>
+</dialog>
+<script id="gallery-data" type="application/json">{{ gallery | tojson }}</script>
+<script>
+const {art,works} = JSON.parse(document.getElementById('gallery-data').textContent);
+works.sort((a,b) => b.year - a.year);
+const artist = {{ content.artist | tojson }};
+
+const el = id => document.getElementById(id);
+const metadata = work => [work.year,work.technique,work.size + ' см'].join(' · ');
+document.querySelectorAll('[data-art]').forEach(image => {
+  const source = art[image.dataset.art];
+  image.width = source.width;
+  image.height = source.height;
+  image.src = source.url;
+});
+document.querySelectorAll('[data-name]').forEach(node => {node.textContent = artist.name;});
+el('city').textContent = artist.city;
+el('email').textContent = artist.email;
+el('email').href = 'mailto:' + artist.email;
+if (artist.publicPhone) {
+  el('phone').textContent = artist.publicPhone;
+  el('phone').href = 'tel:' + artist.publicPhone.replace(/[^+\d]/g,'');
+  el('phone-row').hidden = false;
+}
+const years = [...new Set(works.map(work => String(work.year)))];
+const filters = ['all',...years];
+for (const filter of filters) {
+  const link = document.createElement('a');
+  link.href = filter === 'all' ? '#gallery' : '#gallery/' + filter;
+  link.textContent = filter === 'all' ? 'Все работы' : filter;
+  link.dataset.year = filter;
+  el('filters').append(link);
+}
+const viewer = el('viewer');
+const stage = el('stage');
+const canvas = el('canvas');
+const largeImage = el('large-image');
+const zoomLevels = [1,1.5,2,3];
+let page, year;
+let visibleWorks = [];
+let viewed = 0;
+let zoom = 0;
+let opener;
+let previousScroll = 0;
+
+function renderGallery(selectedYear) {
+  visibleWorks = works.filter(work => selectedYear === 'all' || String(work.year) === selectedYear);
+  for (const link of el('filters').children) {
+    if (link.dataset.year === selectedYear) link.setAttribute('aria-current','true');
+    else link.removeAttribute('aria-current');
+  }
+  const demos = visibleWorks.filter(work => work.demo).length;
+  el('result-count').textContent = 'Работ в подборке — ' + visibleWorks.length + (demos ? ' · Примеров — ' + demos : '');
+  el('gallery-empty').hidden = visibleWorks.length > 0;
+  el('works').replaceChildren(...visibleWorks.map((work,index) => {
+    const source = art[work.id];
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.innerHTML = '<button type="button"><img alt=""><span class="card-title"></span><span class="card-meta"></span></button>';
+    const button = card.querySelector('button');
+    const image = card.querySelector('img');
+    image.width = source.width;
+    image.height = source.height;
+    image.src = source.thumb || source.url;
+    image.loading = "lazy";
+    card.querySelector('.card-title').textContent = work.title;
+    card.querySelector('.card-meta').textContent = metadata(work);
+    button.addEventListener('click',() => openWork(index,button));
+    return card;
+  }));
+}
+
+function resizeArtwork(center=true) {
+  if (!viewer.open) return;
+  const source = art[visibleWorks[viewed].id];
+  const fit = Math.min(stage.clientWidth/source.width,stage.clientHeight/source.height,1);
+  const multiplier = zoomLevels[zoom];
+  const width = Math.floor(source.width * fit * multiplier);
+  const height = Math.floor(source.height * fit * multiplier);
+  canvas.style.width = width + 'px';
+  canvas.style.height = height + 'px';
+  largeImage.style.width = width + 'px';
+  largeImage.style.height = height + 'px';
+  el('zoom-status').textContent = Math.round(multiplier * 100) + '%';
+  if (center) {
+    stage.scrollLeft = (stage.scrollWidth - stage.clientWidth)/2;
+    stage.scrollTop = (stage.scrollHeight - stage.clientHeight)/2;
+  }
+}
+function updateViewer() {
+  const work = visibleWorks[viewed];
+  largeImage.src = art[work.id].url;
+  largeImage.alt = work.title;
+  el('large-title').textContent = work.title;
+  el('large-meta').textContent = metadata(work) + ' · ' + (viewed + 1) + ' из ' + visibleWorks.length;
+  el('previous').disabled = el('next').disabled = visibleWorks.length < 2;
+  resizeArtwork();
+}
+function openWork(index,button) {
+  opener = button;
+  previousScroll = window.scrollY;
+  viewed = index;
+  zoom = 0;
+  viewer.showModal();
+  updateViewer();
+}
+function moveWork(step) {
+  viewed = (viewed + step + visibleWorks.length) % visibleWorks.length;
+  zoom = 0;
+  updateViewer();
+}
+function changeZoom(step) {
+  zoom = Math.max(0,Math.min(zoomLevels.length - 1,zoom + step));
+  resizeArtwork();
+}
+el('previous').addEventListener('click',() => moveWork(-1));
+el('next').addEventListener('click',() => moveWork(1));
+el('smaller').addEventListener('click',() => changeZoom(-1));
+el('larger').addEventListener('click',() => changeZoom(1));
+el('close').addEventListener('click',() => viewer.close());
+viewer.addEventListener('close',() => {
+  if (opener?.isConnected && page === 'gallery') {
+    opener.focus({preventScroll:true});
+    window.scrollTo(0,previousScroll);
+  }
+  opener = null;
+});
+viewer.addEventListener('keydown',event => {
+  const direction = {ArrowLeft:-1,ArrowRight:1}[event.key];
+  if (!direction) return;
+  if (viewer.open && !event.altKey && !event.ctrlKey && !event.metaKey) {
+    event.preventDefault();
+    if (visibleWorks.length > 1) moveWork(direction);
+  }
+});
+window.addEventListener('resize',() => resizeArtwork());
+
+const routes = {home:'Акварель как вид искусства',gallery:'Галерея',exhibitions:'Выставки',contact:'Контакты'};
+function showPage() {
+  const [route,filter] = location.hash.slice(1).split('/');
+  const nextPage = Object.hasOwn(routes,route) ? route : 'home';
+  const nextYear = years.includes(filter) ? filter : 'all';
+  const changedPage = nextPage !== page;
+  page = nextPage;
+  if (viewer.open) viewer.close();
+  document.querySelectorAll('main>section').forEach(section => {section.hidden = section.id !== 'page-' + page;});
+  document.querySelectorAll('nav a').forEach(link => {
+    if (link.dataset.page === page) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  });
+  document.title = routes[page] + ' · Тихая вода';
+  if (page === 'gallery' && (changedPage || nextYear !== year)) {
+    year = nextYear;
+    renderGallery(year);
+  }
+  if (changedPage) window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',showPage);
+showPage();
+</script>
+</body>
+</html>

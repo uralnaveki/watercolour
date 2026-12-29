@@ -1,0 +1,35 @@
+:root{color-scheme:light;--paper:#f7f4ed;--ink:#272923;--muted:#595a50;--line:#d8d0c3;--accent:#894d3d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.wrap{width:min(1120px,calc(100% - 44px));margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+header a{color:inherit;text-decoration:none;font:27px Georgia,serif}
+main{padding:clamp(28px,5vw,62px) 0}
+h1,h2,p{margin:0}
+h1,h2{font:400 30px/1.04 Georgia,serif}
+h1{font-size:clamp(40px,7vw,76px);letter-spacing:-.05em}
+p a{color:var(--accent);text-underline-offset:4px}
+.intro,.notice{margin:15px 0 23px}
+.notice{padding:10px 12px;border-left:3px solid var(--accent);background:#eee5d9}
+.note{font-size:13px;color:var(--muted)}
+.upload,.login{max-width:560px}
+.upload{margin:25px 0 42px;border:1px solid var(--line);padding:clamp(16px,3vw,26px)}
+form{margin:0}
+.upload form,.login form{margin-top:16px}
+.fields{display:grid;gap:9px;min-width:0}
+.fields label{display:grid;min-width:0;gap:4px;font-size:13px;color:var(--muted)}
+input,button,summary{font:inherit;color:var(--ink);padding:8px 10px;min-height:44px;border:1px solid #bcb2a2;background:transparent;border-radius:0}
+input{width:100%;font-size:16px}
+button,summary{cursor:pointer;width:fit-content}
+button:hover,summary:hover{border-color:var(--accent)}
+.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.primary:hover{background:#713e31}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.pair{display:grid;grid-template-columns:1fr 1.4fr;gap:8px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.card{min-width:0;display:grid;grid-template-columns:100px 1fr;gap:14px;align-items:start;border:1px solid var(--line);padding:14px}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.card .note{margin-top:6px}
+details form{margin-top:8px}
+@media(max-width:780px){.cards{grid-template-columns:1fr}}
+@media(max-width:430px){.wrap{width:calc(100% - 30px)}.card{grid-template-columns:64px 1fr;gap:8px;padding:10px}button,summary{font-size:14px}}

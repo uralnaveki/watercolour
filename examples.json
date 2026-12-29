@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "art": {
+    "river": {
+      "width": 620,
+      "height": 465,
+      "url": "/static/examples/river.webp"
+    },
+    "roses": {
+      "width": 496,
+      "height": 620,
+      "url": "/static/examples/roses.webp"
+    },
+    "village": {
+      "width": 621,
+      "height": 621,
+      "url": "/static/examples/village.webp"
+    },
+    "mountains": {
+      "width": 620,
+      "height": 465,
+      "url": "/static/examples/mountains.webp"
+    },
+    "studio": {
+      "width": 960,
+      "height": 720,
+      "url": "/static/examples/studio.webp"
+    }
+  },
+  "works": [
+    {
+      "id": "river",
+      "title": "Утро над рекой",
+      "year": 2025,
+      "size": "30 × 40",
+      "technique": "Акварель на бумаге",
+      "demo": true
+    },
+    {
+      "id": "village",
+      "title": "После дождя",
+      "year": 2025,
+      "size": "30 × 30",
+      "technique": "Акварель на бумаге",
+      "demo": true
+    },
+    {
+      "id": "roses",
+      "title": "Дикие розы",
+      "year": 2024,
+      "size": "30 × 24",
+      "technique": "Акварель на бумаге",
+      "demo": true
+    },
+    {
+      "id": "mountains",
+      "title": "Синие дали",
+      "year": 2024,
+      "size": "30 × 40",
+      "technique": "Акварель на бумаге",
+      "demo": true
+    }
+  ]
+}

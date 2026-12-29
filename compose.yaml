@@ -1,0 +1,28 @@
+services:
+  site:
+    build: .
+    env_file: .env
+    environment:
+      COOKIE_SECURE: "1"
+      TRUST_PROXY: "1"
+    volumes:
+      - gallery_data:/data
+    restart: unless-stopped
+  caddy:
+    image: caddy:2
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - site
+    restart: unless-stopped
+volumes:
+  gallery_data:
+  caddy_data:
+  caddy_config:
